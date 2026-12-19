@@ -13,8 +13,12 @@ export function ProjectDetailPage() {
   const project = getProject(slug);
 
   usePageMeta(
-    project ? `${project.name} | Abeer Ahmad` : "Project | Abeer Ahmad",
-    project ? project.summary : undefined,
+    project
+      ? `${project.name} (${project.category}) | Case Study by Abeer Ahmad — Full-Stack Developer`
+      : "Project | Abeer Ahmad — Full-Stack Developer",
+    project
+      ? `${project.name} built by Abeer Ahmad, Full-Stack Developer in Rawalpindi: ${project.summary} Technologies: ${project.tech.join(", ")}.`
+      : undefined,
   );
 
   if (!project) {

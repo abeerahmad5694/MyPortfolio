@@ -502,8 +502,8 @@ function ProjectMarkIcon({ glyph }: { glyph: string }) {
 
 export function HomePage() {
   usePageMeta(
-    `${site.name} | ${site.role} — ${site.specialty} (${site.focus})`,
-    "Full-Stack Developer in Rawalpindi, Pakistan specialising in Django & Flutter — building Retail ERP & POS systems, mobile apps, REST APIs, and Stripe integrations.",
+    `Abeer Ahmad | Full-Stack Developer & Software Developer in Rawalpindi (Django, Flutter, ERP & POS)`,
+    "Abeer Ahmad is a Full-Stack Developer (Full Stack Dev) and Software Developer in Rawalpindi, Pakistan specializing in Python Django, Flutter mobile apps, Retail ERP & POS systems, REST APIs, MySQL, and Stripe payment integrations.",
   );
 
   const featuredProjects = projects.filter((p) => p.featured);
@@ -538,6 +538,10 @@ export function HomePage() {
               className="mt-6 text-[clamp(2.25rem,8vw,5.35rem)] font-bold leading-[1.04] tracking-[-0.042em] sm:mt-8 sm:text-[clamp(2.85rem,5.6vw,5.35rem)] sm:leading-[1.02]"
               style={{ color: "var(--heading)" }}
             >
+              <span className="sr-only">
+                Abeer Ahmad — Full-Stack Developer, Full Stack Dev &amp;
+                Software Developer in Rawalpindi, Pakistan:{" "}
+              </span>
               The Full-Stack
               <br />
               partner for{" "}
@@ -1099,6 +1103,38 @@ export function HomePage() {
       <div className="fixed right-6 bottom-5 z-40 hidden xl:block">
         <PartnerBadge label="Full-Stack Partner" tag="Enterprise" />
       </div>
+
+      {/* Semantic SEO Index Section for Search Engines (Visually Hidden) */}
+      <section
+        className="sr-only"
+        aria-label="Abeer Ahmad — Full-Stack Developer and Software Developer Profile"
+      >
+        <h2>
+          Abeer Ahmad — Full-Stack Developer (Full Stack Dev) &amp; Software
+          Developer in Rawalpindi, Pakistan
+        </h2>
+        <p>
+          Abeer Ahmad is a Full-Stack Developer (Full Stack Dev), Software
+          Developer, and Software Engineer based in Rawalpindi, Pakistan. Abeer
+          Ahmad specializes in Python, Django, Flutter mobile app development
+          (Android and iOS), Retail ERP systems, Point-of-Sale (POS) software,
+          MySQL database design, REST APIs, PHP (Laravel and CodeIgniter),
+          JavaScript, Stripe recurring payment integration, and ESP32 IoT face
+          recognition attendance systems.
+        </p>
+        <h3>
+          Hire Abeer Ahmad — Full-Stack Software Developer for ERP, POS, Django
+          &amp; Flutter
+        </h3>
+        <p>
+          As a Software Engineer at Digital Ocean Technologies in Rawalpindi,
+          Pakistan, and a student of BE Cyber Security at PMAS Arid Agriculture
+          University Rawalpindi, Abeer Ahmad delivers production-ready business
+          software for retail marts, electronics stores, automobile showrooms,
+          on-demand service platforms, and food delivery businesses across
+          Rawalpindi, Islamabad, Pakistan, and worldwide.
+        </p>
+      </section>
 
       <CtaSection />
     </>

@@ -34,8 +34,8 @@ const principles = [
 
 export function AboutPage() {
   usePageMeta(
-    "About | Abeer Ahmad",
-    "Abeer Ahmad is a full-stack developer in Rawalpindi, Pakistan, building ERP and POS systems, Flutter mobile apps, and REST APIs with Django.",
+    "About Abeer Ahmad | Full-Stack Developer & Software Engineer in Rawalpindi, Pakistan",
+    "Learn about Abeer Ahmad, a Full-Stack Developer (Full Stack Dev) and Software Developer based in Rawalpindi, Pakistan. Experienced in end-to-end Django ERP & POS systems, Flutter Android/iOS apps, MySQL, and REST APIs.",
   );
 
   return (

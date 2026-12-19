@@ -18,8 +18,8 @@ const filters: { key: FilterKey; label: string }[] = [
 
 export function ProjectsPage() {
   usePageMeta(
-    "Projects | Abeer Ahmad",
-    "Case studies from real client work: ERP systems, POS systems, Flutter mobile apps, a food delivery platform, and a face recognition attendance system.",
+    "Projects & Case Studies | Abeer Ahmad — Full-Stack Developer (ERP, POS, Flutter Apps)",
+    "Explore production software projects built by Abeer Ahmad (Full-Stack Developer / Software Developer in Rawalpindi): Retail ERP Systems, Real-Time POS Systems, On-Demand Services Flutter App, Food Delivery App, and Face Recognition Attendance System.",
   );
 
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");

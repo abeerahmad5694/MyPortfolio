@@ -1,0 +1,47 @@
+# Abeer Ahmad — Full-Stack Developer (Full Stack Dev) & Software Developer
+
+> Abeer Ahmad is a Full-Stack Developer (Full Stack Dev) and Software Developer based in Rawalpindi, Pakistan, specializing in Python Django backends, Flutter mobile apps (Android & iOS), Retail ERP & Point-of-Sale (POS) systems, MySQL database design, REST APIs, and Stripe payment integrations.
+
+## Profile & Contact
+- **Name**: Abeer Ahmad
+- **Roles**: Full-Stack Developer, Full Stack Dev, Software Developer, Software Engineer, Django & Flutter Developer
+- **Location**: Rawalpindi, Pakistan (Serving Rawalpindi, Islamabad, Pakistan & Worldwide remotely)
+- **Email**: abeermkawan@gmail.com
+- **Phone**: +92 336 7804302
+- **GitHub**: https://github.com/abeerahmad5694
+- **LinkedIn**: https://www.linkedin.com/in/abeer-ahmad-456296405
+- **CV**: /abeer-ahmad-cv.pdf
+
+## Technical Skills
+- **Languages**: Python, PHP, JavaScript, SQL, HTML, CSS
+- **Frameworks**: Django, Flutter (plus Laravel & CodeIgniter in client projects)
+- **Databases**: MySQL, Database schema design
+- **APIs & Integrations**: REST APIs, Stripe (recurring & subscription billing), Maps API, Push Notifications
+- **Platforms & Tools**: Git, GitHub, Google Play Console, App Store Connect, Firebase Console
+- **Domains & Hardware**: Retail ERP systems, POS systems, Accounting logic, Real-time stock syncing, ESP32 IoT & Face Recognition
+
+## Professional Experience
+- **Software Engineer — Digital Ocean Technologies** (June 2025 – August 2026 · Rawalpindi, Pakistan)
+  - Built and maintained multiple ERP and POS systems for retail and business clients with ongoing production support.
+  - Integrated REST APIs and debugged backend issues across client systems.
+  - Set up accounting workflows inside ERP systems used for day-to-day business operations.
+
+## Education
+- **BE Cyber Security** — PMAS Arid Agriculture University, Rawalpindi, Pakistan (Started September 2026 · Ongoing)
+- **Diploma in Information Technology (Grade A+)** — National Institute of Computer Sciences (Technical Board Lahore), Rawalpindi, Pakistan (July 2025 – July 2026)
+- **FSC Pre-Engineering (Grade A)** — Steps College (Federal Board), Rawalpindi, Pakistan (Completed June 2025)
+
+## Services Offered
+1. **Custom Web Applications** (`/services`): Django MTV backends, MySQL database design, and REST API frontend integration.
+2. **ERP & POS Development** (`/services`): Inventory, sales, and accounting systems for retail marts, electronics stores, and automobile showrooms.
+3. **Flutter Mobile Applications** (`/services`): Cross-platform Android and iOS apps from a single codebase published to Google Play and Apple App Store.
+4. **REST API Development** (`/services`): Backend APIs connecting web apps, mobile apps, payment gateways, maps, and push notifications.
+5. **Payment Integration** (`/services`): Production Stripe payment integration including recurring subscription billing.
+6. **Maintenance & Support** (`/services`): Ongoing production bug fixing, troubleshooting, improvements, and app store releases.
+
+## Case Studies & Projects
+- **Retail ERP Systems** (`/projects/retail-erp-systems`): Sole developer — Python, Django, MySQL, REST APIs for marts, electronics stores, and auto showrooms.
+- **POS Systems** (`/projects/pos-systems`): Developer — Python, Django, MySQL point-of-sale systems with real-time stock syncing and sales reporting.
+- **On-Demand Services App** (`/projects/on-demand-services-app`): Lead developer — Flutter, CodeIgniter, Stripe subscriptions, published on Google Play and App Store in 1–2 months.
+- **Food Delivery App** (`/projects/food-delivery-app`): Lead developer — Flutter, Laravel, Maps API order tracking, and real-time push notifications.
+- **Face Recognition Attendance System** (`/projects/face-recognition-attendance`): Assistant developer — ESP32 custom attendance hardware, IP camera capture, face recognition, and voice feedback.
