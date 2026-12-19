@@ -10,8 +10,8 @@ import { site } from "../data/site";
 
 export function ServicesPage() {
   usePageMeta(
-    "Services | Abeer Ahmad",
-    "Django web applications, ERP and POS development, Flutter mobile apps, REST APIs, Stripe payment integration, and ongoing maintenance.",
+    "Services | Abeer Ahmad — Full-Stack Developer for Django ERP, POS & Flutter Mobile Apps",
+    "Hire Abeer Ahmad, Full-Stack Developer & Software Developer in Rawalpindi, for custom Django web applications, Retail ERP & POS development, Flutter iOS/Android mobile apps, REST APIs, Stripe payment integration, and ongoing support.",
   );
 
   return (

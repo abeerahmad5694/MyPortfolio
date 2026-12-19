@@ -16,8 +16,8 @@ import {
 
 export function ContactPage() {
   usePageMeta(
-    "Contact | Abeer Ahmad",
-    "Get in touch with Abeer Ahmad about web applications, mobile apps, ERP and POS systems, APIs, or maintenance of an existing system.",
+    "Contact Abeer Ahmad | Hire Full-Stack Developer & Software Developer in Rawalpindi",
+    "Contact Abeer Ahmad — Full-Stack Developer & Software Developer in Rawalpindi, Pakistan (+92 336 7804302, abeermkawan@gmail.com) for custom Django ERP & POS systems, Flutter mobile apps, REST APIs, or ongoing software support.",
   );
 
   const [copied, setCopied] = useState(false);

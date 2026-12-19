@@ -10,8 +10,8 @@ import { skillGroups, skillsNote } from "../data/skills";
 
 export function ExperiencePage() {
   usePageMeta(
-    "Experience | Abeer Ahmad",
-    "Abeer Ahmad's professional experience: Software Engineer at Digital Ocean Technologies, building and maintaining ERP and POS systems for retail clients.",
+    "Experience & Skills | Abeer Ahmad — Software Engineer & Full-Stack Developer",
+    "Abeer Ahmad's software engineering experience at Digital Ocean Technologies (Rawalpindi, Pakistan) and technical skills across Python, Django, Flutter, PHP, MySQL, JavaScript, REST APIs, Stripe, ERP & POS systems.",
   );
 
   return (
