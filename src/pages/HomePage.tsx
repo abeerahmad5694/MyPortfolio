@@ -535,20 +535,20 @@ export function HomePage() {
 
         <Container className="relative z-10">
           <div className="max-w-[780px]">
-            {/* Full-size crawlable portrait in Hero layout tree for Google Search Snippet Thumbnail (invisible on UI) */}
-            <img
-              src="/images/abeer-ahmad.jpg"
-              alt="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
-              width={600}
-              height={600}
-              fetchPriority="high"
-              loading="eager"
-              decoding="sync"
-              itemProp="image"
-              className="pointer-events-none absolute top-20 right-6 -z-10 h-[320px] w-[320px] opacity-0 select-none"
-            />
-            {/* Credential Pill Badge: [W] Full-Stack Partner [ERP & POS] */}
-            <PartnerBadge label="Full-Stack Partner" tag="ERP & POS" />
+            {/* Prominent Hero Identity Row: Portrait + Credential Pill Badge */}
+            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+              <img
+                src="/images/abeer-ahmad-profile.jpg"
+                alt="Abeer Ahmad - Full Stack Developer"
+                width={600}
+                height={600}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+                className="h-14 w-14 shrink-0 rounded-2xl border border-line bg-surface object-cover shadow-sm sm:h-16 sm:w-16"
+              />
+              <PartnerBadge label="Full-Stack Partner" tag="ERP & POS" />
+            </div>
 
             {/* Massive Tight-Tracked Editorial Headline with Accent + Heading Period */}
             <h1

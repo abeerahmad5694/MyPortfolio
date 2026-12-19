@@ -60,10 +60,9 @@ export function usePageMeta(
     const canonicalUrl = `${origin}${routeSeo.path === "/" ? "/" : routeSeo.path}`;
     const imageUrl = routeSeo.image?.startsWith("http")
       ? routeSeo.image
-      : `${origin}${routeSeo.image ?? "/images/abeer-ahmad.jpg"}`;
+      : `${origin}${routeSeo.image ?? "/images/abeer-ahmad-profile.jpg"}`;
     const imageAlt =
-      routeSeo.imageAlt ??
-      "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan";
+      routeSeo.imageAlt ?? "Abeer Ahmad - Full Stack Developer";
     const robotsValue = routeSeo.noindex
       ? "noindex, nofollow"
       : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";

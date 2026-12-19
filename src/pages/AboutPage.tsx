@@ -50,17 +50,6 @@ export function AboutPage() {
         <Container className="relative">
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,7.5fr)_minmax(0,4.5fr)] lg:gap-14">
             <Reveal>
-              <img
-                src="/images/abeer-ahmad.jpg"
-                alt="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
-                width={600}
-                height={600}
-                fetchPriority="high"
-                loading="eager"
-                decoding="sync"
-                itemProp="image"
-                className="pointer-events-none absolute top-16 right-6 -z-10 h-[300px] w-[300px] opacity-0 select-none"
-              />
               <PartnerBadge label="About Abeer Ahmad" tag="Rawalpindi, PK" />
               <h1 className="mt-5 text-[2rem] font-bold leading-[1.06] tracking-[-0.035em] text-heading sm:text-4xl lg:text-[3rem]">
                 I build the systems{" "}
@@ -94,6 +83,23 @@ export function AboutPage() {
 
             <Reveal delay={80}>
               <aside className="card p-6 sm:p-7">
+                <div className="mb-5 flex items-center gap-4 border-b border-line pb-5">
+                  <img
+                    src="/images/abeer-ahmad-profile.jpg"
+                    alt="Abeer Ahmad - Full Stack Developer"
+                    width={600}
+                    height={600}
+                    loading="eager"
+                    decoding="async"
+                    className="h-16 w-16 shrink-0 rounded-2xl border border-line object-cover"
+                  />
+                  <div>
+                    <p className="text-base font-bold tracking-[-0.02em] text-heading">
+                      {site.name}
+                    </p>
+                    <p className="text-xs text-muted">{site.location}</p>
+                  </div>
+                </div>
                 <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
                   At a glance
                 </h2>
