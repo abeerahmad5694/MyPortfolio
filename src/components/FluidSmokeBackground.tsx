@@ -7,29 +7,40 @@ interface SplatColor {
 }
 
 /**
- * Pick one of the three specified colors according to the exact probability distribution:
- * - 22%: Deep blue-ish cyan  rgba(58, 127, 245, ...)
- * - 38%: Neutral grey/silver rgba(158, 163, 178, ...)
- * - 40%: Dark slate          rgba(92, 94, 107, ...)
+ * Pick splat color based on current theme:
+ * - Dark Theme (kept exact):
+ *   22% Deep blue-ish cyan  rgba(58, 127, 245, ...)
+ *   38% Neutral grey/silver rgba(158, 163, 178, ...)
+ *   40% Dark slate          rgba(92, 94, 107, ...)
+ * - Light Theme (matched to our Electric Blue #001AFF + Carbon Black #090D16 + Slate theme):
+ *   36% Signature Electric Blue (#001AFF)
+ *   34% Carbon Black / Obsidian (#090D16 encoded in R/G/B weights)
+ *   30% Royal Cobalt-Slate (#2E47FF / #475569)
  */
 function pickSplatColor(isDark: boolean): SplatColor {
   const rand = Math.random();
-  if (rand < 0.22) {
-    // 22% Deep blue-ish cyan: rgb(58, 127, 245)
-    return isDark
-      ? { r: 58 / 255, g: 127 / 255, b: 245 / 255 }
-      : { r: 38 / 255, g: 98 / 255, b: 235 / 255 };
+  if (isDark) {
+    if (rand < 0.22) {
+      return { r: 58 / 255, g: 127 / 255, b: 245 / 255 };
+    }
+    if (rand < 0.6) {
+      return { r: 158 / 255, g: 163 / 255, b: 178 / 255 };
+    }
+    return { r: 92 / 255, g: 94 / 255, b: 107 / 255 };
   }
-  if (rand < 0.6) {
-    // 38% Neutral grey/silver: rgb(158, 163, 178)
-    return isDark
-      ? { r: 158 / 255, g: 163 / 255, b: 178 / 255 }
-      : { r: 132 / 255, g: 138 / 255, b: 156 / 255 };
+
+  // Light theme: encode color family + intensity so shader can render both
+  // Electric Blue (#001AFF) and Carbon Black (#090D16) pixel sparks cleanly
+  if (rand < 0.38) {
+    // Electric Blue (#001AFF) family (high B, low R)
+    return { r: 0.05, g: 0.22, b: 1.0 };
   }
-  // 40% Dark slate: rgb(92, 94, 107)
-  return isDark
-    ? { r: 92 / 255, g: 94 / 255, b: 107 / 255 }
-    : { r: 92 / 255, g: 96 / 255, b: 115 / 255 };
+  if (rand < 0.72) {
+    // Carbon Black (#090D16) family (high R, balanced G)
+    return { r: 0.95, g: 0.45, b: 0.15 };
+  }
+  // Cobalt-Slate family
+  return { r: 0.42, g: 0.52, b: 0.92 };
 }
 
 const BASE_VERTEX_SHADER = `#version 300 es
@@ -66,7 +77,11 @@ uniform float uRadius;
 void main () {
   vec2 p = vUv - uPoint.xy;
   p.x *= uAspectRatio;
-  vec3 splat = exp(-dot(p, p) / uRadius) * uColor;
+  // Core Gaussian + wider outer halo for increased spreading ratio & spark reach
+  float d2 = dot(p, p);
+  float core = exp(-d2 / uRadius);
+  float halo = exp(-d2 / (uRadius * 3.4)) * 0.38;
+  vec3 splat = (core + halo) * uColor;
   vec3 base = texture(uTarget, vUv).xyz;
   fragColor = vec4(base + splat, 1.0);
 }
@@ -215,6 +230,12 @@ void main () {
 }
 `;
 
+/**
+ * Display Shader:
+ * Quantizes the WebGL2 Navier-Stokes fluid field onto a crisp Bayer-dithered square pixel grid
+ * matching the Hero Globe's proportional square pixels (8px / 7px / 6px / 4px), while blending
+ * smooth smoke wisps and lively pixel sparks for both Light and Dark themes.
+ */
 const DISPLAY_FRAG_SHADER = `#version 300 es
 precision highp float;
 precision highp sampler2D;
@@ -222,20 +243,114 @@ in vec2 vUv;
 out vec4 fragColor;
 uniform sampler2D uTexture;
 uniform float uIsDark;
+uniform vec2 uResolution;
+uniform float uCellSize;
+
+// 4x4 Bayer ordered dither matrix in [0, 1)
+float bayer4x4(ivec2 p) {
+  int x = p.x & 3;
+  int y = p.y & 3;
+  int idx = y * 4 + x;
+  int m[16] = int[16](
+     0,  8,  2, 10,
+    12,  4, 14,  6,
+     3, 11,  1,  9,
+    15,  7, 13,  5
+  );
+  return (float(m[idx]) + 0.5) / 16.0;
+}
 
 void main () {
-  vec3 c = texture(uTexture, vUv).rgb;
-  // Soft center mask so smoke stays concentrated in the middle of the section
-  vec2 centered = (vUv - 0.5) * vec2(1.0, 1.35);
-  float vignette = smoothstep(0.95, 0.18, length(centered));
+  // Quantize fragment coordinates into square pixel cells matching the Hero Globe
+  vec2 cellIdx = floor(gl_FragCoord.xy / uCellSize);
+  vec2 localPos = fract(gl_FragCoord.xy / uCellSize);
+  vec2 cellCenterUv = (cellIdx + 0.5) * uCellSize / uResolution;
+
+  // Sample fluid dye at quantized cell center + smooth UV for hybrid pixel-smoke feel
+  vec3 cellDye = texture(uTexture, clamp(cellCenterUv, 0.0, 1.0)).rgb;
+  vec3 smoothDye = texture(uTexture, vUv).rgb;
+  vec3 c = mix(cellDye, smoothDye, 0.22);
+
+  // Wider section mask so smoke spreads generously across the middle of the section
+  vec2 centered = (cellCenterUv - 0.5) * vec2(0.88, 1.15);
+  float vignette = smoothstep(1.08, 0.12, length(centered));
   c *= vignette;
 
-  float density = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
-  float alpha = smoothstep(0.005, 0.85, density) * (uIsDark > 0.5 ? 0.55 : 0.34);
+  float intensity = clamp(max(c.r, max(c.g, c.b)) * 1.35, 0.0, 1.0);
+  if (intensity < 0.015) {
+    fragColor = vec4(0.0);
+    return;
+  }
 
-  // Premultiplied output for ONE, ONE_MINUS_SRC_ALPHA blending
-  vec3 finalRgb = uIsDark > 0.5 ? c * 0.72 : c * alpha * 1.15;
-  fragColor = vec4(finalRgb, alpha);
+  float threshold = bayer4x4(ivec2(cellIdx));
+
+  // Determine proportional square pixel size tier (matching the Globe's 8:7:6:4 ratio)
+  float fillRatio = 0.0;
+  int tier = 0;
+  if (intensity > 0.62 && intensity - threshold * 0.45 > 0.34) {
+    fillRatio = 0.88; // 8px / 9px full spark square
+    tier = 4;
+  } else if (intensity > 0.34 && intensity - threshold * 0.52 > 0.14) {
+    fillRatio = 0.76; // 7px / 9px mid square
+    tier = 3;
+  } else if (intensity > 0.14 && intensity > threshold * 0.68) {
+    fillRatio = 0.64; // 6px / 9px soft square
+    tier = 2;
+  } else if (intensity > 0.035 && ((int(cellIdx.x) + int(cellIdx.y)) & 1) == 0) {
+    fillRatio = 0.44; // 4px / 9px small halftone pixel dot
+    tier = 1;
+  }
+
+  float halfMargin = (1.0 - fillRatio) * 0.5;
+  float inSquare =
+    step(halfMargin, localPos.x) *
+    step(localPos.x, 1.0 - halfMargin) *
+    step(halfMargin, localPos.y) *
+    step(localPos.y, 1.0 - halfMargin);
+
+  // Subtle underlying smoke mist + crisp pixel square on top
+  float mistAlpha = smoothstep(0.02, 0.9, intensity) * (uIsDark > 0.5 ? 0.16 : 0.08);
+
+  if (uIsDark > 0.5) {
+    // Dark theme: keep the 3-color moody palette (cyan-blue, silver-grey, dark slate)
+    vec3 normColor = c / max(max(c.r, max(c.g, c.b)), 0.001);
+    vec3 pixelRgb = tier == 4
+      ? mix(normColor, vec3(0.23, 0.50, 0.96), 0.35)
+      : normColor;
+    float pixAlpha = inSquare * clamp(intensity * 0.78, 0.18, 0.72);
+    float totalAlpha = max(pixAlpha, mistAlpha);
+    fragColor = vec4(pixelRgb * totalAlpha, totalAlpha);
+  } else {
+    // Light theme: theme-matched Electric Blue (#001AFF), Carbon Black (#090D16), and Periwinkle-Slate
+    bool isCarbonFamily = c.r > c.b * 1.15;
+    vec3 electricBlue = vec3(0.0, 0.102, 1.0);     // #001AFF
+    vec3 royalCobalt  = vec3(0.18, 0.278, 1.0);    // #2E47FF
+    vec3 carbonBlack  = vec3(0.035, 0.051, 0.086); // #090D16
+    vec3 slateGrey    = vec3(0.28, 0.33, 0.44);    // #475470
+    vec3 softPeriwinkle = vec3(0.58, 0.65, 0.96);  // #94A6F5
+
+    vec3 pixelRgb;
+    float pixAlpha;
+    if (tier == 4) {
+      pixelRgb = isCarbonFamily ? carbonBlack : electricBlue;
+      pixAlpha = inSquare * (isCarbonFamily ? 0.62 : 0.78);
+    } else if (tier == 3) {
+      pixelRgb = isCarbonFamily ? slateGrey : royalCobalt;
+      pixAlpha = inSquare * 0.56;
+    } else if (tier == 2) {
+      pixelRgb = isCarbonFamily ? slateGrey : softPeriwinkle;
+      pixAlpha = inSquare * 0.44;
+    } else {
+      pixelRgb = isCarbonFamily ? vec3(0.45, 0.48, 0.56) : softPeriwinkle;
+      pixAlpha = inSquare * 0.34;
+    }
+
+    vec3 mistRgb = isCarbonFamily ? slateGrey : electricBlue;
+    float totalAlpha = max(pixAlpha, mistAlpha);
+    vec3 finalColor = inSquare > 0.5 ? pixelRgb : mistRgb;
+    // Premultiplied output for ONE, ONE_MINUS_SRC_ALPHA
+    fragColor = vec4(finalColor * totalAlpha, totalAlpha);
+  }
 }
 `;
 
@@ -258,11 +373,11 @@ interface DoubleFBO {
 }
 
 /**
- * High-performance WebGL2 Navier-Stokes Fluid Smoke Simulation
+ * High-performance WebGL2 Navier-Stokes Fluid Smoke & Pixel-Spark Simulation
  * - Uses EXT_color_buffer_float floating-point FBOs
  * - Multi-pass pipeline: Splat -> Curl -> Vorticity Confinement -> Divergence ->
  *   18x Jacobi Pressure Iterations -> Gradient Subtraction -> Semi-Lagrangian Advection
- * - Reacts to pointermove velocity + triggers ambient idle splats every 1-2s
+ * - Quantizes fluid plumes into proportional Bayer-dithered square pixels matching the Hero Globe
  */
 export function FluidSmokeBackground({
   className = "",
@@ -450,7 +565,7 @@ export function FluidSmokeBackground({
       gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
     };
 
-    const SIM_RES = 128;
+    const SIM_RES = 144;
     const DYE_RES = 384;
 
     const velocity = createDoubleFBO(
@@ -494,9 +609,13 @@ export function FluidSmokeBackground({
       gl.NEAREST,
     );
 
+    let dpr = 1;
+    let cssWidth = 800;
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cssWidth = Math.max(rect.width, 300);
       const w = Math.max(Math.floor(rect.width * dpr), 300);
       const h = Math.max(Math.floor(rect.height * dpr), 200);
       if (canvas.width !== w || canvas.height !== h) {
@@ -509,13 +628,14 @@ export function FluidSmokeBackground({
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
+    // Increased default splat radius (0.0046) for wider spreading ratio
     const splat = (
       x: number,
       y: number,
       dx: number,
       dy: number,
       color: SplatColor,
-      radius = 0.0022,
+      radius = 0.0046,
     ) => {
       gl.useProgram(splatProg);
       gl.uniform1i(
@@ -576,41 +696,55 @@ export function FluidSmokeBackground({
         return;
       }
 
-      const dx = (normX - prevX) * 4200;
-      const dy = (normY - prevY) * 4200;
+      // Stronger velocity multiplier (6200) for energetic spreading & pixel sparks
+      const dx = (normX - prevX) * 6200;
+      const dy = (normY - prevY) * 6200;
       prevX = normX;
       prevY = normY;
       lastPointerTime = performance.now();
 
+      const isDarkNow = document.documentElement.classList.contains("dark");
       movesCount++;
-      if (movesCount % 18 === 0) {
-        activeColor = pickSplatColor(
-          document.documentElement.classList.contains("dark"),
-        );
+      if (movesCount % 12 === 0) {
+        activeColor = pickSplatColor(isDarkNow);
       }
 
-      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
-        splat(normX, normY, dx, dy, activeColor, 0.0024);
+      if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
+        splat(normX, normY, dx, dy, activeColor, 0.0048);
+
+        // Secondary spark burst every few moves for wider turbulent spread
+        if (movesCount % 5 === 0) {
+          const sparkAngle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.4;
+          const sparkMag = Math.min(260, Math.hypot(dx, dy) * 0.45);
+          splat(
+            normX + (Math.random() - 0.5) * 0.03,
+            normY + (Math.random() - 0.5) * 0.03,
+            Math.cos(sparkAngle) * sparkMag,
+            Math.sin(sparkAngle) * sparkMag,
+            pickSplatColor(isDarkNow),
+            0.0032,
+          );
+        }
       }
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    // Seed initial ethereal smoke wisps in the center of the section
+    // Seed initial wide pixel-smoke plumes across the middle of the section
     const isDarkInit = document.documentElement.classList.contains("dark");
-    for (let i = 0; i < 3; i++) {
-      const angle = (i / 3) * Math.PI * 2;
+    for (let i = 0; i < 5; i++) {
+      const angle = (i / 5) * Math.PI * 2;
       splat(
-        0.5 + Math.cos(angle) * 0.12,
-        0.5 + Math.sin(angle) * 0.08,
-        Math.cos(angle + 1.2) * 140,
-        Math.sin(angle + 1.2) * 110,
+        0.5 + Math.cos(angle) * 0.18,
+        0.5 + Math.sin(angle) * 0.12,
+        Math.cos(angle + 1.1) * 240,
+        Math.sin(angle + 1.1) * 190,
         pickSplatColor(isDarkInit),
-        0.0035,
+        0.0062,
       );
     }
 
-    let nextAmbientTime = performance.now() + 1200;
+    let nextAmbientTime = performance.now() + 900;
     let animId = 0;
 
     const stepSimulation = () => {
@@ -619,21 +753,30 @@ export function FluidSmokeBackground({
       const dt = 0.016;
       const isDark = document.documentElement.classList.contains("dark");
 
-      // Trigger subtle ambient splat every 1.0 - 2.0 seconds when mouse is idle
-      if (now - lastPointerTime > 900 && now >= nextAmbientTime) {
-        const rx = 0.3 + Math.random() * 0.4;
-        const ry = 0.32 + Math.random() * 0.36;
+      // Trigger paired ambient spark splats every 0.9 - 1.6 seconds when idle
+      if (now - lastPointerTime > 750 && now >= nextAmbientTime) {
+        const rx = 0.22 + Math.random() * 0.56;
+        const ry = 0.25 + Math.random() * 0.5;
         const angle = Math.random() * Math.PI * 2;
-        const speed = 95 + Math.random() * 90;
+        const speed = 165 + Math.random() * 140;
         splat(
           rx,
           ry,
           Math.cos(angle) * speed,
           Math.sin(angle) * speed,
           pickSplatColor(isDark),
-          0.003,
+          0.0056,
         );
-        nextAmbientTime = now + 1000 + Math.random() * 1000;
+        // Paired counter-swirl spark for wider organic spread
+        splat(
+          rx + (Math.random() - 0.5) * 0.06,
+          ry + (Math.random() - 0.5) * 0.06,
+          -Math.sin(angle) * speed * 0.75,
+          Math.cos(angle) * speed * 0.75,
+          pickSplatColor(isDark),
+          0.0038,
+        );
+        nextAmbientTime = now + 900 + Math.random() * 750;
       }
 
       gl.disable(gl.BLEND);
@@ -651,7 +794,7 @@ export function FluidSmokeBackground({
       );
       blit(curl);
 
-      // 2. Vorticity Confinement pass
+      // 2. Vorticity Confinement pass (increased curl strength 42.0 for intricate swirling sparks)
       gl.useProgram(vorticityProg);
       gl.uniform2f(
         gl.getUniformLocation(vorticityProg, "uTexelSize"),
@@ -663,7 +806,7 @@ export function FluidSmokeBackground({
         velocity.read.attach(0),
       );
       gl.uniform1i(gl.getUniformLocation(vorticityProg, "uCurl"), curl.attach(1));
-      gl.uniform1f(gl.getUniformLocation(vorticityProg, "uCurlStrength"), 28.0);
+      gl.uniform1f(gl.getUniformLocation(vorticityProg, "uCurlStrength"), 42.0);
       gl.uniform1f(gl.getUniformLocation(vorticityProg, "uDt"), dt);
       blit(velocity.write);
       velocity.swap();
@@ -719,7 +862,7 @@ export function FluidSmokeBackground({
       blit(velocity.write);
       velocity.swap();
 
-      // 6. Advect Velocity (high dissipation 0.96)
+      // 6. Advect Velocity (0.972 dissipation for wider spreading ratio)
       gl.useProgram(advectionProg);
       gl.uniform2f(
         gl.getUniformLocation(advectionProg, "uTexelSize"),
@@ -730,11 +873,11 @@ export function FluidSmokeBackground({
       gl.uniform1i(gl.getUniformLocation(advectionProg, "uVelocity"), velId);
       gl.uniform1i(gl.getUniformLocation(advectionProg, "uSource"), velId);
       gl.uniform1f(gl.getUniformLocation(advectionProg, "uDt"), dt);
-      gl.uniform1f(gl.getUniformLocation(advectionProg, "uDissipation"), 0.96);
+      gl.uniform1f(gl.getUniformLocation(advectionProg, "uDissipation"), 0.972);
       blit(velocity.write);
       velocity.swap();
 
-      // 7. Advect Dye (smooth smoke fade 0.965)
+      // 7. Advect Dye (0.974 dissipation so smoke spreads generously before fading)
       gl.uniform2f(
         gl.getUniformLocation(advectionProg, "uTexelSize"),
         dye.texelSizeX,
@@ -748,17 +891,20 @@ export function FluidSmokeBackground({
         gl.getUniformLocation(advectionProg, "uSource"),
         dye.read.attach(1),
       );
-      gl.uniform1f(gl.getUniformLocation(advectionProg, "uDissipation"), 0.965);
+      gl.uniform1f(gl.getUniformLocation(advectionProg, "uDissipation"), 0.974);
       blit(dye.write);
       dye.swap();
 
       // 8. Display pass with ONE, ONE_MINUS_SRC_ALPHA premultiplied blending
+      // and quantized Bayer square pixels matching the Hero Globe (9px desktop / 7px mobile)
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.clearColor(0.0, 0.0, 0.0, 0.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+      const cellStepCss = cssWidth < 640 ? 7.0 : 9.0;
 
       gl.useProgram(displayProg);
       gl.uniform1i(
@@ -768,6 +914,15 @@ export function FluidSmokeBackground({
       gl.uniform1f(
         gl.getUniformLocation(displayProg, "uIsDark"),
         isDark ? 1.0 : 0.0,
+      );
+      gl.uniform2f(
+        gl.getUniformLocation(displayProg, "uResolution"),
+        gl.drawingBufferWidth,
+        gl.drawingBufferHeight,
+      );
+      gl.uniform1f(
+        gl.getUniformLocation(displayProg, "uCellSize"),
+        cellStepCss * dpr,
       );
       blit(null);
     };
