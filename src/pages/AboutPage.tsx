@@ -53,9 +53,13 @@ export function AboutPage() {
               <img
                 src="/images/abeer-ahmad.jpg"
                 alt="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
-                width={800}
-                height={800}
-                className="sr-only"
+                width={600}
+                height={600}
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
+                itemProp="image"
+                className="pointer-events-none absolute top-16 right-6 -z-10 h-[300px] w-[300px] opacity-0 select-none"
               />
               <PartnerBadge label="About Abeer Ahmad" tag="Rawalpindi, PK" />
               <h1 className="mt-5 text-[2rem] font-bold leading-[1.06] tracking-[-0.035em] text-heading sm:text-4xl lg:text-[3rem]">

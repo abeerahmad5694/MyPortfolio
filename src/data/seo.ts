@@ -46,7 +46,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     description:
       "Abeer Ahmad is a Full-Stack Software Developer in Rawalpindi, Pakistan specializing in Python Django, Flutter mobile apps, Retail ERP & POS systems, REST APIs, MySQL, and Stripe payment integrations.",
     keywords: [...PRIMARY_SEO_KEYWORDS],
-    ogType: "profile",
+    ogType: "website",
     image: PROFILE_IMAGE_PATH,
     imageAlt:
       "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
@@ -238,8 +238,8 @@ export function buildStructuredDataGraph(pathname: string) {
         inLanguage: "en",
         url: profileImgUrl,
         contentUrl: profileImgUrl,
-        width: 800,
-        height: 800,
+        width: 600,
+        height: 600,
         caption: "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
       },
       {
