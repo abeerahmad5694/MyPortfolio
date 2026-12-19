@@ -50,31 +50,31 @@ const compressibleExts = new Set([
 const ROUTE_META = {
   "/": {
     title:
-      "Abeer Ahmad | Full-Stack Developer & Software Developer in Rawalpindi (Django, Flutter, ERP & POS)",
+      "Abeer Ahmad | Full-Stack Software Developer — Django, Flutter, ERP & POS",
     description:
-      "Abeer Ahmad is a Full-Stack Developer (Full Stack Dev) and Software Developer in Rawalpindi, Pakistan specializing in Python Django, Flutter mobile apps, Retail ERP & POS systems, REST APIs, MySQL, and Stripe payment integrations.",
-    image: "/images/projects/retail-erp-systems.jpg",
+      "Abeer Ahmad is a Full-Stack Software Developer in Rawalpindi, Pakistan specializing in Python Django, Flutter mobile apps, Retail ERP & POS systems, REST APIs, MySQL, and Stripe payment integrations.",
+    image: "/images/abeer-ahmad.jpg",
   },
   "/about": {
     title:
-      "About Abeer Ahmad | Full-Stack Developer & Software Engineer in Rawalpindi, Pakistan",
+      "About Abeer Ahmad | Full-Stack Software Developer in Rawalpindi, Pakistan",
     description:
-      "Learn about Abeer Ahmad, a Full-Stack Developer (Full Stack Dev) and Software Developer based in Rawalpindi, Pakistan. Experienced in end-to-end Django ERP & POS systems, Flutter Android/iOS apps, MySQL, and REST APIs.",
-    image: "/images/about-workspace.jpg",
+      "Learn about Abeer Ahmad, a Full-Stack Software Developer based in Rawalpindi, Pakistan. Experienced in end-to-end Django ERP & POS systems, Flutter Android/iOS apps, MySQL, and REST APIs.",
+    image: "/images/abeer-ahmad.jpg",
   },
   "/services": {
     title:
-      "Services | Abeer Ahmad — Full-Stack Developer for Django ERP, POS & Flutter Mobile Apps",
+      "Services | Abeer Ahmad — Full-Stack Software Developer (Django, Flutter, ERP & POS)",
     description:
-      "Hire Abeer Ahmad, Full-Stack Developer & Software Developer in Rawalpindi, for custom Django web applications, Retail ERP & POS development, Flutter iOS/Android mobile apps, REST APIs, Stripe payment integration, and ongoing support.",
-    image: "/images/projects/pos-systems.jpg",
+      "Hire Abeer Ahmad, Full-Stack Software Developer in Rawalpindi, for custom Django web applications, Retail ERP & POS development, Flutter iOS/Android mobile apps, REST APIs, Stripe payment integration, and ongoing support.",
+    image: "/images/abeer-ahmad.jpg",
   },
   "/projects": {
     title:
-      "Projects & Case Studies | Abeer Ahmad — Full-Stack Developer (ERP, POS, Flutter Apps)",
+      "Projects & Case Studies | Abeer Ahmad — Full-Stack Software Developer",
     description:
-      "Explore production software projects built by Abeer Ahmad (Full-Stack Developer / Software Developer in Rawalpindi): Retail ERP Systems, Real-Time POS Systems, On-Demand Services Flutter App, Food Delivery App, and Face Recognition Attendance System.",
-    image: "/images/projects/retail-erp-systems.jpg",
+      "Explore production software projects built by Abeer Ahmad (Full-Stack Software Developer in Rawalpindi): Retail ERP Systems, Real-Time POS Systems, On-Demand Services Flutter App, Food Delivery App, and Face Recognition Attendance System.",
+    image: "/images/abeer-ahmad.jpg",
   },
   "/projects/retail-erp-systems": {
     title:
@@ -113,17 +113,17 @@ const ROUTE_META = {
   },
   "/experience": {
     title:
-      "Experience & Skills | Abeer Ahmad — Software Engineer & Full-Stack Developer",
+      "Experience & Skills | Abeer Ahmad — Full-Stack Software Developer",
     description:
       "Abeer Ahmad's software engineering experience at Digital Ocean Technologies (Rawalpindi, Pakistan) and technical skills across Python, Django, Flutter, PHP, MySQL, JavaScript, REST APIs, Stripe, ERP & POS systems.",
-    image: "/images/laptop-code.jpg",
+    image: "/images/abeer-ahmad.jpg",
   },
   "/contact": {
     title:
-      "Contact Abeer Ahmad | Hire Full-Stack Developer & Software Developer in Rawalpindi",
+      "Contact Abeer Ahmad | Full-Stack Software Developer in Rawalpindi",
     description:
-      "Contact Abeer Ahmad — Full-Stack Developer & Software Developer in Rawalpindi, Pakistan (+92 336 7804302, abeermkawan@gmail.com) for custom Django ERP & POS systems, Flutter mobile apps, REST APIs, or ongoing software support.",
-    image: "/images/projects/retail-erp-systems.jpg",
+      "Contact Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan (+92 336 7804302, abeermkawan@gmail.com) for custom Django ERP & POS systems, Flutter mobile apps, REST APIs, or ongoing software support.",
+    image: "/images/abeer-ahmad.jpg",
   },
   "/admin": {
     title: "Admin | Abeer Ahmad",

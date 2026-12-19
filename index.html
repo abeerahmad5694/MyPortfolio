@@ -24,6 +24,29 @@
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
 
+    <!-- Google Search Result Side Thumbnail & Microdata Image -->
+    <meta
+      name="thumbnail"
+      content="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"
+    />
+    <meta
+      itemprop="image"
+      content="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"
+    />
+    <link
+      rel="image_src"
+      href="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"
+    />
+    <!--
+      <PageMap>
+        <DataObject type="thumbnail">
+          <Attribute name="src" value="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"/>
+          <Attribute name="width" value="800"/>
+          <Attribute name="height" value="800"/>
+        </DataObject>
+      </PageMap>
+    -->
+
     <!-- Local & Regional Geo-Targeting (Rawalpindi / Islamabad, Pakistan) -->
     <meta name="geo.region" content="PK-PB" />
     <meta name="geo.placename" content="Rawalpindi, Pakistan" />
@@ -53,9 +76,12 @@
       })();
     </script>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook, Telegram, iMessage) -->
+    <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Abeer Ahmad | Full-Stack Software Developer" />
+    <meta property="profile:first_name" content="Abeer" />
+    <meta property="profile:last_name" content="Ahmad" />
+    <meta property="profile:username" content="abeerahmad" />
     <meta
       property="og:title"
       content="Abeer Ahmad | Full-Stack Software Developer — Django, Flutter, ERP &amp; POS"
@@ -67,16 +93,23 @@
     <meta property="og:url" content="https://abeer-portfolio-three.vercel.app/" />
     <meta
       property="og:image"
-      content="https://abeer-portfolio-three.vercel.app/images/projects/retail-erp-systems.jpg"
+      content="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"
     />
     <meta
+      property="og:image:secure_url"
+      content="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta
       property="og:image:alt"
-      content="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi building Django ERP, POS, and Flutter mobile apps"
+      content="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
     />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Twitter / X & Side-Thumbnail Card -->
+    <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
       content="Abeer Ahmad | Full-Stack Software Developer"
@@ -87,18 +120,28 @@
     />
     <meta
       name="twitter:image"
-      content="https://abeer-portfolio-three.vercel.app/images/projects/retail-erp-systems.jpg"
+      content="https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg"
     />
     <meta
       name="twitter:image:alt"
       content="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
     />
 
-    <!-- Structured Data (JSON-LD) for Google Search & Knowledge Graph -->
+    <!-- Structured Data (JSON-LD) for Google Search Thumbnail & Knowledge Graph -->
     <script id="seo-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
+          {
+            "@type": "ImageObject",
+            "@id": "https://abeer-portfolio-three.vercel.app/#primaryimage",
+            "inLanguage": "en",
+            "url": "https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg",
+            "contentUrl": "https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg",
+            "width": 800,
+            "height": 800,
+            "caption": "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
+          },
           {
             "@type": "Person",
             "@id": "https://abeer-portfolio-three.vercel.app/#abeer-ahmad",
@@ -114,7 +157,9 @@
             "jobTitle": "Full-Stack Software Developer",
             "description": "Abeer Ahmad is a Full-Stack Software Developer based in Rawalpindi, Pakistan specializing in Python Django, Flutter mobile apps, Retail ERP and POS systems, REST APIs, MySQL, and Stripe payment integrations.",
             "url": "https://abeer-portfolio-three.vercel.app/",
-            "image": "https://abeer-portfolio-three.vercel.app/images/projects/retail-erp-systems.jpg",
+            "image": {
+              "@id": "https://abeer-portfolio-three.vercel.app/#primaryimage"
+            },
             "email": "mailto:abeermkawan@gmail.com",
             "telephone": "+923367804302",
             "nationality": {
@@ -190,6 +235,10 @@
             "isPartOf": {
               "@id": "https://abeer-portfolio-three.vercel.app/#website"
             },
+            "primaryImageOfPage": {
+              "@id": "https://abeer-portfolio-three.vercel.app/#primaryimage"
+            },
+            "thumbnailUrl": "https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg",
             "about": {
               "@id": "https://abeer-portfolio-three.vercel.app/#abeer-ahmad"
             },
@@ -205,6 +254,12 @@
     <div id="root"></div>
     <noscript>
       <main>
+        <img
+          src="/images/abeer-ahmad.jpg"
+          alt="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
+          width="800"
+          height="800"
+        />
         <h1>Abeer Ahmad | Full-Stack Software Developer</h1>
         <p>
           Abeer Ahmad is a Full-Stack Software Developer in Rawalpindi, Pakistan specializing in Python Django,
