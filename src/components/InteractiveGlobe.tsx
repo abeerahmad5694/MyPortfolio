@@ -14,7 +14,7 @@ const BAYER_8X8 = [
 
 /**
  * Legency Media's signature Bayer-dithered electric-blue (#001AFF) ringed planet graphic.
- * - Integer-snapped square pixels for razor-sharp edges and high-contrast colors
+ * - Scaled-up integer pixel grid (9px desktop / 7px mobile) with proportional 8:7:6:4 square tiers
  * - Smooth parallax glide, ring tilt, and orbital rotation when cursor moves inside the Hero scope
  */
 export function InteractiveGlobe({ className = "" }: { className?: string }) {
@@ -78,7 +78,10 @@ export function InteractiveGlobe({ className = "" }: { className?: string }) {
 
       if (lastClientX >= 0) {
         const dx = e.clientX - lastClientX;
-        cursorVelSpin = Math.max(-0.04, Math.min(0.04, cursorVelSpin + dx * 0.00035));
+        cursorVelSpin = Math.max(
+          -0.045,
+          Math.min(0.045, cursorVelSpin + dx * 0.00038),
+        );
       }
       lastClientX = e.clientX;
 
@@ -101,8 +104,17 @@ export function InteractiveGlobe({ className = "" }: { className?: string }) {
       const isDark = document.documentElement.classList.contains("dark");
       const isMobile = width < 640;
 
-      // Crisp integer square pixel grid
-      const step = isMobile ? 5 : 6;
+      // Scaled-up crisp integer square pixel grid in proper ratio:
+      // Desktop: 9px grid -> 8px (Full), 7px (Mid), 5px (Soft), 4px (Small Dot)
+      // Mobile:  7px grid -> 6px (Full), 5px (Mid), 4px (Soft), 3px (Small Dot)
+      const step = isMobile ? 7 : 9;
+      const sFull = step - 1;               // 8px desktop / 6px mobile
+      const sMid = step - 2;                // 7px desktop / 5px mobile
+      const sSoft = isMobile ? 4 : 6;       // 6px desktop / 4px mobile
+      const sDot = isMobile ? 3 : 4;        // 4px desktop / 3px mobile
+      const padSoft = Math.floor((step - sSoft) / 2);
+      const padDot = Math.floor((step - sDot) / 2);
+
       const cols = Math.ceil(width / step);
       const rows = Math.ceil(height / step);
 
@@ -123,10 +135,6 @@ export function InteractiveGlobe({ className = "" }: { className?: string }) {
 
       const rcx = cx - radius * 0.06 + smoothX * 6;
       const rcy = cy + radius * 0.14 + smoothY * 4;
-
-      const sFull = step - 1; // 5px on desktop
-      const sMid = step - 2;  // 4px on desktop
-      const sSoft = step - 3; // 3px on desktop
 
       for (let gy = 0; gy < rows; gy++) {
         const py = gy * step;
@@ -229,13 +237,13 @@ export function InteractiveGlobe({ className = "" }: { className?: string }) {
 
           const total = Math.max(sphereIntensity, ringIntensity);
 
-          // Integer-snapped Bayer dithering with sharper, richer colors
+          // Integer-snapped Bayer dithering with proportional 8:7:6:4 square sizes
           if (total > 0.62 && total - threshold * 0.5 > 0.38) {
-            // Level 4: Crisp Saturated Electric Blue (#001AFF)
+            // Level 4: Crisp Saturated Electric Blue (#001AFF) — 8x8px (desktop)
             ctx.fillStyle = isDark ? "#1e3aff" : "#001aff";
             ctx.fillRect(px, py, sFull, sFull);
           } else if (total > 0.33 && total - threshold * 0.55 > 0.14) {
-            // Level 3: High-contrast Royal / Cobalt Blue
+            // Level 3: High-contrast Royal / Cobalt Blue — 7x7px (desktop)
             ctx.fillStyle = isDark
               ? total > 0.48
                 ? "#3854ff"
@@ -245,9 +253,9 @@ export function InteractiveGlobe({ className = "" }: { className?: string }) {
                 : "#2e47ff";
             ctx.fillRect(px + 1, py + 1, sMid, sMid);
           } else if (total > 0.15 && total > threshold * 0.7) {
-            // Level 2: Crisp Periwinkle Blue
+            // Level 2: Crisp Periwinkle Blue — 6x6px (desktop)
             ctx.fillStyle = isDark ? "#3a4b8a" : "#667bff";
-            ctx.fillRect(px + 1, py + 1, sSoft, sSoft);
+            ctx.fillRect(px + padSoft, py + padSoft, sSoft, sSoft);
           } else if (
             insideSphere ||
             (!isBackRing &&
@@ -256,15 +264,15 @@ export function InteractiveGlobe({ className = "" }: { className?: string }) {
               (gx + gy) % 2 === 0) ||
             (x > width * 0.42 && gx % 2 === 0 && gy % 2 === 0)
           ) {
-            // Level 1: Sharp 2x2 Halftone Grid
+            // Level 1: Proportional 4x4px Halftone Square Dots (desktop) / 3x3px (mobile)
             ctx.fillStyle = isDark
               ? insideSphere
-                ? "#252e4a"
-                : "#1b2135"
+                ? "#283252"
+                : "#1c2338"
               : insideSphere
-                ? "#a5b2f6"
-                : "#c4ccf7";
-            ctx.fillRect(px + 2, py + 2, 2, 2);
+                ? "#9aa9f4"
+                : "#bdc6f6";
+            ctx.fillRect(px + padDot, py + padDot, sDot, sDot);
           }
         }
       }
