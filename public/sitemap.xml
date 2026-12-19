@@ -9,14 +9,9 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg</image:loc>
-      <image:title>Abeer Ahmad — Full-Stack Software Developer</image:title>
-      <image:caption>Abeer Ahmad, Full-Stack Software Developer in Rawalpindi, Pakistan (Django, Flutter, ERP &amp; POS)</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad-portrait.jpg</image:loc>
-      <image:title>Abeer Ahmad | Full-Stack Developer Portrait</image:title>
-      <image:caption>Abeer Ahmad — Software Developer in Rawalpindi, Pakistan</image:caption>
+      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad-profile.jpg</image:loc>
+      <image:title>Abeer Ahmad - Full Stack Developer</image:title>
+      <image:caption>Abeer Ahmad - Full Stack Developer in Rawalpindi, Pakistan (Django, Flutter, ERP &amp; POS)</image:caption>
     </image:image>
   </url>
   <url>
@@ -25,9 +20,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg</image:loc>
-      <image:title>Abeer Ahmad — Full-Stack Software Developer</image:title>
-      <image:caption>About Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan</image:caption>
+      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad-profile.jpg</image:loc>
+      <image:title>Abeer Ahmad - Full Stack Developer</image:title>
+      <image:caption>Abeer Ahmad - Full Stack Developer in Rawalpindi, Pakistan</image:caption>
     </image:image>
   </url>
   <url>
@@ -35,10 +30,6 @@
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg</image:loc>
-      <image:title>Abeer Ahmad — Full-Stack Software Development Services</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://abeer-portfolio-three.vercel.app/projects</loc>
@@ -101,19 +92,11 @@
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg</image:loc>
-      <image:title>Abeer Ahmad — Software Engineer Experience</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://abeer-portfolio-three.vercel.app/contact</loc>
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://abeer-portfolio-three.vercel.app/images/abeer-ahmad.jpg</image:loc>
-      <image:title>Contact Abeer Ahmad — Full-Stack Software Developer</image:title>
-    </image:image>
   </url>
 </urlset>

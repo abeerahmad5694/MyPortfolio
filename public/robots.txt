@@ -1,5 +1,22 @@
+User-agent: Googlebot
+Allow: /
+Allow: /images/
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /images/
+
+User-agent: Bingbot
+Allow: /
+Allow: /images/
+Disallow: /admin
+Disallow: /api/
+
 User-agent: *
 Allow: /
+Allow: /images/
 Disallow: /admin
 Disallow: /api/
 

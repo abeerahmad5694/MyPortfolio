@@ -5,8 +5,8 @@ import { site } from "./site";
 import { skillGroups } from "./skills";
 
 export const PUBLIC_SITE_ORIGIN = "https://abeer-portfolio-three.vercel.app";
-export const PROFILE_IMAGE_PATH = "/images/abeer-ahmad.jpg";
-export const PROFILE_PORTRAIT_PATH = "/images/abeer-ahmad-portrait.jpg";
+export const PROFILE_IMAGE_PATH = "/images/abeer-ahmad-profile.jpg";
+export const PROFILE_IMAGE_ALT = "Abeer Ahmad - Full Stack Developer";
 
 export const PRIMARY_SEO_KEYWORDS = [
   "Abeer",
@@ -51,8 +51,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     keywords: [...PRIMARY_SEO_KEYWORDS],
     ogType: "website",
     image: PROFILE_IMAGE_PATH,
-    imageAlt:
-      "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
+    imageAlt: PROFILE_IMAGE_ALT,
     breadcrumbs: [{ name: "Abeer Ahmad", path: "/" }],
   },
   "/about": {
@@ -72,7 +71,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     ogType: "profile",
     image: PROFILE_IMAGE_PATH,
-    imageAlt: "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
+    imageAlt: PROFILE_IMAGE_ALT,
     breadcrumbs: [
       { name: "Abeer Ahmad", path: "/" },
       { name: "About", path: "/about" },
@@ -95,7 +94,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     ogType: "website",
     image: PROFILE_IMAGE_PATH,
-    imageAlt: "Full-Stack Development Services by Abeer Ahmad — Django, Flutter, ERP & POS",
+    imageAlt: PROFILE_IMAGE_ALT,
     breadcrumbs: [
       { name: "Abeer Ahmad", path: "/" },
       { name: "Services", path: "/services" },
@@ -119,7 +118,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     ogType: "website",
     image: PROFILE_IMAGE_PATH,
-    imageAlt: "Software Engineering Case Studies by Abeer Ahmad",
+    imageAlt: PROFILE_IMAGE_ALT,
     breadcrumbs: [
       { name: "Abeer Ahmad", path: "/" },
       { name: "Projects", path: "/projects" },
@@ -141,7 +140,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     ogType: "profile",
     image: PROFILE_IMAGE_PATH,
-    imageAlt: "Abeer Ahmad — Software Engineer Experience & Technical Skills",
+    imageAlt: PROFILE_IMAGE_ALT,
     breadcrumbs: [
       { name: "Abeer Ahmad", path: "/" },
       { name: "Experience", path: "/experience" },
@@ -162,7 +161,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     ogType: "website",
     image: PROFILE_IMAGE_PATH,
-    imageAlt: "Contact Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
+    imageAlt: PROFILE_IMAGE_ALT,
     breadcrumbs: [
       { name: "Abeer Ahmad", path: "/" },
       { name: "Contact", path: "/contact" },
@@ -232,7 +231,6 @@ export function buildStructuredDataGraph(pathname: string) {
   const routeSeo = getRouteSeo(pathname);
   const currentUrl = `${baseUrl}${routeSeo.path === "/" ? "/" : routeSeo.path}`;
   const profileImgUrl = `${baseUrl}${PROFILE_IMAGE_PATH}`;
-  const portraitImgUrl = `${baseUrl}${PROFILE_PORTRAIT_PATH}`;
   const allSkills = skillGroups.flatMap((g) => g.items);
 
   return {
@@ -246,7 +244,7 @@ export function buildStructuredDataGraph(pathname: string) {
         contentUrl: profileImgUrl,
         width: 600,
         height: 600,
-        caption: "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
+        caption: PROFILE_IMAGE_ALT,
       },
       {
         "@type": "Person",
@@ -267,19 +265,7 @@ export function buildStructuredDataGraph(pathname: string) {
         description:
           "Abeer Ahmad is a Full-Stack Software Developer based in Rawalpindi, Pakistan specializing in Python Django, Flutter mobile apps, Retail ERP & POS systems, REST APIs, MySQL, and Stripe payment integrations.",
         url: `${baseUrl}/`,
-        image: [
-          {
-            "@id": `${baseUrl}/#primaryimage`,
-          },
-          {
-            "@type": "ImageObject",
-            url: portraitImgUrl,
-            contentUrl: portraitImgUrl,
-            width: 408,
-            height: 488,
-            caption: "Abeer Ahmad — Full-Stack Software Developer",
-          },
-        ],
+        image: profileImgUrl,
         email: `mailto:${site.email}`,
         telephone: "+923367804302",
         address: {
