@@ -60,7 +60,7 @@ export function usePageMeta(
     const canonicalUrl = `${origin}${routeSeo.path === "/" ? "/" : routeSeo.path}`;
     const imageUrl = routeSeo.image?.startsWith("http")
       ? routeSeo.image
-      : `${origin}${routeSeo.image ?? "/images/projects/retail-erp-systems.jpg"}`;
+      : `${origin}${routeSeo.image ?? "/images/abeer-ahmad.jpg"}`;
     const imageAlt =
       routeSeo.imageAlt ??
       "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan";
@@ -74,6 +74,7 @@ export function usePageMeta(
     upsertMeta('meta[name="keywords"]', "name", "keywords", mergedKeywords);
     upsertMeta('meta[name="robots"]', "name", "robots", robotsValue);
     upsertMeta('meta[name="googlebot"]', "name", "googlebot", robotsValue);
+    upsertMeta('meta[name="thumbnail"]', "name", "thumbnail", imageUrl);
     upsertCanonical(canonicalUrl);
 
     // Open Graph
@@ -81,7 +82,7 @@ export function usePageMeta(
       'meta[property="og:type"]',
       "property",
       "og:type",
-      routeSeo.ogType ?? "website",
+      routeSeo.ogType ?? "profile",
     );
     upsertMeta('meta[property="og:title"]', "property", "og:title", finalTitle);
     upsertMeta(
@@ -92,6 +93,12 @@ export function usePageMeta(
     );
     upsertMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
     upsertMeta('meta[property="og:image"]', "property", "og:image", imageUrl);
+    upsertMeta(
+      'meta[property="og:image:secure_url"]',
+      "property",
+      "og:image:secure_url",
+      imageUrl,
+    );
     upsertMeta(
       'meta[property="og:image:alt"]',
       "property",

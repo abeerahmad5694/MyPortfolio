@@ -535,6 +535,14 @@ export function HomePage() {
 
         <Container className="relative z-10">
           <div className="max-w-[780px]">
+            {/* Visually-hidden SEO Portrait for Google Search Snippet Thumbnail (invisible on UI) */}
+            <img
+              src="/images/abeer-ahmad.jpg"
+              alt="Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan"
+              width={800}
+              height={800}
+              className="sr-only"
+            />
             {/* Credential Pill Badge: [W] Full-Stack Partner [ERP & POS] */}
             <PartnerBadge label="Full-Stack Partner" tag="ERP & POS" />
 
