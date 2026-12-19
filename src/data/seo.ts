@@ -1,7 +1,6 @@
 import { education } from "./education";
 import { experience } from "./experience";
 import { projects } from "./projects";
-import { services } from "./services";
 import { site } from "./site";
 import { skillGroups } from "./skills";
 
@@ -10,20 +9,24 @@ export const PROFILE_IMAGE_PATH = "/images/abeer-ahmad.jpg";
 export const PROFILE_PORTRAIT_PATH = "/images/abeer-ahmad-portrait.jpg";
 
 export const PRIMARY_SEO_KEYWORDS = [
+  "Abeer",
   "Abeer Ahmad",
+  "Abeer Portfolio",
+  "Abeer Developer",
+  "Abeer Software Developer",
+  "Abeer Web Developer",
+  "Abeer Full Stack Developer",
+  "Abeer Projects",
+  "Abeer Resume",
+  "Abeer Skills",
   "Abeer Ahmad Software Developer",
   "Abeer Ahmad Full Stack Dev",
   "Abeer Full Stack Dev",
-  "Abeer Software Developer",
   "Full-Stack Developer",
-  "Full Stack Dev",
   "Abeer Ahmad Rawalpindi",
-  "Abeer Ahmad Full-Stack Developer",
-  "Abeer Ahmad Software Engineer",
   "Django Developer Pakistan",
   "Flutter Developer Rawalpindi",
-  "Retail ERP Systems Django",
-  "POS Systems Django MySQL",
+  "ERP and POS Developer",
 ] as const;
 
 export interface RouteSeoConfig {
@@ -57,14 +60,15 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     title:
       "About Abeer Ahmad | Full-Stack Software Developer in Rawalpindi, Pakistan",
     description:
-      "Learn about Abeer Ahmad, a Full-Stack Software Developer based in Rawalpindi, Pakistan. Experienced in end-to-end Django ERP & POS systems, Flutter Android/iOS apps, MySQL, and REST APIs.",
+      "Learn about Abeer Ahmad, a Full-Stack Software Developer based in Rawalpindi, Pakistan. View Abeer's background, education, resume, and approach to building Django ERP & POS systems and Flutter mobile apps.",
     keywords: [
+      "Abeer",
       "Abeer Ahmad",
       "About Abeer Ahmad",
-      "Abeer Ahmad Software Developer",
-      "Abeer Ahmad Full Stack Dev",
+      "Abeer Resume",
+      "Abeer Software Developer",
+      "Abeer Full Stack Developer",
       "Abeer Ahmad Rawalpindi",
-      "PMAS Arid Agriculture University",
     ],
     ogType: "profile",
     image: PROFILE_IMAGE_PATH,
@@ -79,12 +83,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     title:
       "Services | Abeer Ahmad — Full-Stack Software Developer (Django, Flutter, ERP & POS)",
     description:
-      "Hire Abeer Ahmad, Full-Stack Software Developer in Rawalpindi, for custom Django web applications, Retail ERP & POS development, Flutter iOS/Android mobile apps, REST APIs, Stripe payment integration, and ongoing support.",
+      "Full-stack web and mobile development services by Abeer Ahmad in Rawalpindi, Pakistan: custom Django web applications, Retail ERP & POS development, Flutter Android/iOS apps, REST APIs, Stripe payment integration, and ongoing maintenance.",
     keywords: [
-      "Abeer Ahmad Services",
-      "Hire Abeer Ahmad",
-      "Abeer Ahmad Software Developer",
-      "Abeer Ahmad Full Stack Dev",
+      "Abeer Developer",
+      "Abeer Web Developer",
+      "Abeer Software Developer",
+      "Abeer Full Stack Developer",
       "Custom Django Web Applications",
       "ERP and POS Development",
       "Flutter Mobile App Developer",
@@ -102,11 +106,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     title:
       "Projects & Case Studies | Abeer Ahmad — Full-Stack Software Developer",
     description:
-      "Explore production software projects built by Abeer Ahmad (Full-Stack Software Developer in Rawalpindi): Retail ERP Systems, Real-Time POS Systems, On-Demand Services Flutter App, Food Delivery App, and Face Recognition Attendance System.",
+      "Explore Abeer Ahmad's software engineering projects and case studies: Retail ERP Systems, Real-Time POS Systems, On-Demand Services Flutter App, Food Delivery App, and Face Recognition Attendance System.",
     keywords: [
+      "Abeer Projects",
+      "Abeer Portfolio",
       "Abeer Ahmad Projects",
-      "Abeer Ahmad Portfolio",
-      "Abeer Ahmad Software Developer",
+      "Abeer Software Developer",
       "Retail ERP Systems Django",
       "POS Systems Django MySQL",
       "On-Demand Services App Flutter",
@@ -125,13 +130,14 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     title:
       "Experience & Skills | Abeer Ahmad — Full-Stack Software Developer",
     description:
-      "Abeer Ahmad's software engineering experience at Digital Ocean Technologies (Rawalpindi, Pakistan) and technical skills across Python, Django, Flutter, PHP, MySQL, JavaScript, REST APIs, Stripe, ERP & POS systems.",
+      "Abeer Ahmad's professional experience as a Software Engineer at Digital Ocean Technologies (Rawalpindi, Pakistan) and technical skills across Python, Django, Flutter, PHP, MySQL, JavaScript, REST APIs, Stripe, ERP & POS systems.",
     keywords: [
+      "Abeer Skills",
+      "Abeer Resume",
       "Abeer Ahmad Experience",
-      "Abeer Ahmad Software Engineer",
+      "Abeer Software Developer",
       "Digital Ocean Technologies Rawalpindi",
-      "Abeer Ahmad Software Developer",
-      "Abeer Ahmad Full Stack Dev",
+      "Abeer Full Stack Developer",
     ],
     ogType: "profile",
     image: PROFILE_IMAGE_PATH,
@@ -149,12 +155,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       "Contact Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan (+92 336 7804302, abeermkawan@gmail.com) for custom Django ERP & POS systems, Flutter mobile apps, REST APIs, or ongoing software support.",
     keywords: [
       "Contact Abeer Ahmad",
-      "Hire Abeer Ahmad",
+      "Abeer Developer",
+      "Abeer Software Developer",
       "Abeer Ahmad Rawalpindi",
-      "Abeer Ahmad Software Developer",
-      "Abeer Ahmad Full Stack Dev",
+      "Abeer Full Stack Developer",
     ],
-    ogType: "profile",
+    ogType: "website",
     image: PROFILE_IMAGE_PATH,
     imageAlt: "Contact Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan",
     breadcrumbs: [
@@ -184,9 +190,9 @@ export function getRouteSeo(pathname: string): RouteSeoConfig {
         description: `${project.name} built by Abeer Ahmad, Full-Stack Software Developer in Rawalpindi: ${project.summary} Technologies: ${project.tech.join(", ")}.`,
         keywords: [
           project.name,
+          "Abeer Projects",
           `Abeer Ahmad ${project.name}`,
-          "Abeer Ahmad Software Developer",
-          "Abeer Ahmad Full Stack Dev",
+          "Abeer Software Developer",
           ...project.tech,
         ],
         ogType: "article",
@@ -249,10 +255,13 @@ export function buildStructuredDataGraph(pathname: string) {
         givenName: "Abeer",
         familyName: "Ahmad",
         alternateName: [
+          "Abeer",
+          "Abeer Developer",
+          "Abeer Software Developer",
+          "Abeer Web Developer",
+          "Abeer Full Stack Developer",
           "Abeer Ahmad Software Developer",
           "Abeer Ahmad Full Stack Dev",
-          "Abeer Full Stack Dev",
-          "Abeer Software Developer",
         ],
         jobTitle: "Full-Stack Software Developer",
         description:
@@ -273,14 +282,9 @@ export function buildStructuredDataGraph(pathname: string) {
         ],
         email: `mailto:${site.email}`,
         telephone: "+923367804302",
-        nationality: {
-          "@type": "Country",
-          name: "Pakistan",
-        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Rawalpindi",
-          addressRegion: "Punjab",
           addressCountry: "PK",
         },
         worksFor: experience.map((exp) => ({
@@ -294,22 +298,14 @@ export function buildStructuredDataGraph(pathname: string) {
           address: edu.location,
         })),
         sameAs: [site.github, site.linkedin],
-        knowsAbout: [
-          ...allSkills,
-          "Full-Stack Software Development",
-          "Retail ERP Systems",
-          "Point of Sale (POS) Systems",
-          "Flutter Android & iOS Development",
-          "Django MTV Architecture",
-          "Laravel",
-          "CodeIgniter",
-        ],
+        knowsAbout: allSkills,
       },
       {
         "@type": "WebSite",
         "@id": `${baseUrl}/#website`,
         url: `${baseUrl}/`,
         name: "Abeer Ahmad | Full-Stack Software Developer",
+        alternateName: "Abeer Portfolio",
         description: routeSeo.description,
         inLanguage: "en",
         publisher: {
@@ -334,47 +330,6 @@ export function buildStructuredDataGraph(pathname: string) {
         },
         mainEntity: {
           "@id": `${baseUrl}/#abeer-ahmad`,
-        },
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": `${baseUrl}/#professional-service`,
-        name: "Abeer Ahmad — Full-Stack Software Development Services",
-        url: `${baseUrl}/services`,
-        image: profileImgUrl,
-        telephone: "+923367804302",
-        email: site.email,
-        priceRange: "$$",
-        founder: {
-          "@id": `${baseUrl}/#abeer-ahmad`,
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Rawalpindi",
-          addressRegion: "Punjab",
-          addressCountry: "PK",
-        },
-        areaServed: [
-          { "@type": "City", name: "Rawalpindi" },
-          { "@type": "City", name: "Islamabad" },
-          { "@type": "Country", name: "Pakistan" },
-          { "@type": "Place", name: "Worldwide" },
-        ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Full-Stack Software Development Services",
-          itemListElement: services.map((service, idx) => ({
-            "@type": "Offer",
-            position: idx + 1,
-            itemOffered: {
-              "@type": "Service",
-              name: service.title,
-              description: service.description,
-              provider: {
-                "@id": `${baseUrl}/#abeer-ahmad`,
-              },
-            },
-          })),
         },
       },
       {
