@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PartnerBadge } from "../components/BrandGraphics";
 import { Container } from "../components/Container";
 import { CtaSection } from "../components/CtaSection";
+import { FluidSmokeBackground } from "../components/FluidSmokeBackground";
 import { InteractiveGlobe } from "../components/InteractiveGlobe";
 import { ProjectGrid } from "../components/ProjectGrid";
 import { Reveal } from "../components/Reveal";
@@ -847,13 +848,15 @@ export function HomePage() {
 
       {/* =====================================================================
           CLIENT RESULT SWITCHER — Legency's interactive `← → 1/5` Client Result section
+          + WebGL2 Interactive Fluid Smoke Simulation in the Middle of the Section
           ===================================================================== */}
       {activeResult ? (
         <section
-          className="border-b border-line bg-canvas py-20 sm:py-28"
+          className="relative overflow-hidden border-b border-line bg-canvas py-20 sm:py-28"
           style={{ backgroundColor: "var(--canvas)" }}
         >
-          <Container>
+          <FluidSmokeBackground />
+          <Container className="relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
               <div className="flex items-center gap-3">
                 <span
