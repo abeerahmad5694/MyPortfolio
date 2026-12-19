@@ -146,7 +146,9 @@ function getRequestOrigin(req) {
     req.headers["x-forwarded-proto"] || "https",
   ).split(",")[0].trim();
   const reqHost = String(
-    req.headers["x-forwarded-host"] || req.headers.host || "abeerahmad.com",
+    req.headers["x-forwarded-host"] ||
+      req.headers.host ||
+      "abeer-portfolio-three.vercel.app",
   ).split(",")[0].trim();
   return `${proto}://${reqHost}`;
 }

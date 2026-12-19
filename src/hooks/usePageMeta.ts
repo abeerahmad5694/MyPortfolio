@@ -3,6 +3,7 @@ import {
   buildStructuredDataGraph,
   getRouteSeo,
   PRIMARY_SEO_KEYWORDS,
+  PUBLIC_SITE_ORIGIN,
 } from "../data/seo";
 
 function upsertMeta(
@@ -35,7 +36,7 @@ function upsertCanonical(href: string) {
 /**
  * Sets complete SEO metadata (title, description, keywords, canonical URL,
  * Open Graph, Twitter Cards, robots directives, and Schema.org JSON-LD)
- * for the current page route.
+ * for the current page route using https://abeer-portfolio-three.vercel.app.
  */
 export function usePageMeta(
   title?: string,
@@ -44,7 +45,7 @@ export function usePageMeta(
 ) {
   useEffect(() => {
     const pathname = window.location.pathname || "/";
-    const origin = window.location.origin || "https://abeerahmad.com";
+    const origin = PUBLIC_SITE_ORIGIN;
     const routeSeo = getRouteSeo(pathname);
 
     const finalTitle = title || routeSeo.title;
@@ -62,7 +63,7 @@ export function usePageMeta(
       : `${origin}${routeSeo.image ?? "/images/projects/retail-erp-systems.jpg"}`;
     const imageAlt =
       routeSeo.imageAlt ??
-      "Abeer Ahmad — Full-Stack Developer & Software Developer in Rawalpindi, Pakistan";
+      "Abeer Ahmad — Full-Stack Software Developer in Rawalpindi, Pakistan";
     const robotsValue = routeSeo.noindex
       ? "noindex, nofollow"
       : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -124,8 +125,6 @@ export function usePageMeta(
       ldScript.type = "application/ld+json";
       document.head.appendChild(ldScript);
     }
-    ldScript.textContent = JSON.stringify(
-      buildStructuredDataGraph(origin, pathname),
-    );
+    ldScript.textContent = JSON.stringify(buildStructuredDataGraph(pathname));
   }, [title, description, extraKeywords]);
 }

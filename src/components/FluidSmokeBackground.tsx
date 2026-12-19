@@ -746,8 +746,14 @@ export function FluidSmokeBackground({
 
     let nextAmbientTime = performance.now() + 900;
     let animId = 0;
+    let isSectionVisible = false;
+    let isRunning = false;
 
     const stepSimulation = () => {
+      if (!isSectionVisible || document.hidden) {
+        isRunning = false;
+        return;
+      }
       animId = requestAnimationFrame(stepSimulation);
       const now = performance.now();
       const dt = 0.016;
@@ -927,11 +933,31 @@ export function FluidSmokeBackground({
       blit(null);
     };
 
-    stepSimulation();
+    const startSimulation = () => {
+      if (!isRunning && isSectionVisible && !document.hidden) {
+        isRunning = true;
+        animId = requestAnimationFrame(stepSimulation);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isSectionVisible = Boolean(entries[0]?.isIntersecting);
+        if (isSectionVisible) {
+          startSimulation();
+        } else if (animId) {
+          cancelAnimationFrame(animId);
+          isRunning = false;
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 },
+    );
+    io.observe(canvas);
 
     return () => {
       cancelAnimationFrame(animId);
       ro.disconnect();
+      io.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
     };
   }, []);
